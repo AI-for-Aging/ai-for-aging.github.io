@@ -465,10 +465,6 @@
 
     // Theme tags and links
     var meta = el("div", "pub-meta");
-    pub.themes.forEach(function (id) {
-      var theme = THEMES.filter(function (t) { return t.id === id; })[0];
-      meta.appendChild(el("span", "pub-tag", theme.label));
-    });
 
     function addLink(label, href, description) {
       var a = el("a", "pub-link", label);
@@ -501,18 +497,12 @@
       return;
     }
 
-    // Group under a heading for each year
-    var list = null;
-    var lastYear;
+    // Create a single publication list (without year grouping)
+    var list = el("ul", "pub-list");
     shown.forEach(function (pub) {
-      if (pub.year !== lastYear) {
-        container.appendChild(el("h3", "pub-year-heading", pub.year ? String(pub.year) : "Undated"));
-        list = el("ul", "pub-list");
-        container.appendChild(list);
-        lastYear = pub.year;
-      }
       list.appendChild(renderPublication(pub));
     });
+    container.appendChild(list);
   }
 
   function setUpFilters() {
