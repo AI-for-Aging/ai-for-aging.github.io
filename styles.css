@@ -476,6 +476,117 @@ img { max-width: 100%; height: auto; display: block; }
   color: #e9f4f6;
 }
 
+/* ---------- 4b. Hero sketch illustration ---------- */
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.hero-illustration {
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+  animation: fadeIn 0.6s ease-out 0.3s both;
+}
+.sketch { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Lines draw themselves in, then their soft color fills fade in */
+.sketch .sk-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    skDraw 1.3s ease-in-out var(--d, 0s) forwards,
+    skFillIn 0.8s ease-out calc(var(--d, 0s) + 0.9s) both;
+}
+.sketch .thin { stroke-width: 1.6; }
+.sketch .sk-fill,
+.sketch .sk-screen-face,
+.sketch .sk-smile,
+.sketch .sk-eye,
+.sketch .sk-antenna { animation: skAppear 0.6s ease-out calc(var(--d, 0s) + 1s) both; }
+@keyframes skDraw   { to   { stroke-dashoffset: 0; } }
+@keyframes skFillIn { from { fill-opacity: 0; } }
+@keyframes skAppear { from { opacity: 0; } }
+
+/* Every animated SVG part pivots around its own box */
+.sketch .sk-head, .sketch .sk-ai, .sketch .sk-ai-shadow, .sketch .sk-eye,
+.sketch .sk-bubble, .sketch .sk-heart, .sketch .sk-spark, .sketch .sk-typing circle,
+.sketch .sk-tablet, .sketch .sk-antenna {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Gentle nod, AI hover + blinking, tablet glow */
+.sketch .sk-head { transform-origin: 50% 100%; animation: skNod 4s ease-in-out 3s infinite; }
+.sketch .sk-ai { animation: skHover 3.2s ease-in-out infinite; }
+.sketch .sk-ai-shadow { animation: skShadow 3.2s ease-in-out infinite; }
+.sketch .sk-eye { animation: skAppear 0.6s ease-out 2.5s both, skBlink 4.5s ease-in-out 3s infinite; }
+.sketch .sk-antenna { animation: skAppear 0.6s ease-out 2.5s both, skPulse 1.6s ease-in-out 3s infinite; }
+.sketch .sk-tablet { animation: skTabletGlow 2.4s ease-in-out 3s infinite; }
+.sketch .sk-link {
+  stroke: #7dd3fc;
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+  opacity: 0.85;
+  animation: skLink 1s linear 3s infinite, skAppear 0.5s ease-out 3s both;
+}
+
+/* The 10-second conversation loop */
+.sketch .sk-bubble { opacity: 0; }
+.sketch .sk-bubble-ai { transform-origin: 75% 100%; animation: skBubbleAi 10s ease-in-out 3.2s infinite; }
+.sketch .sk-bubble-me { transform-origin: 40% 100%; animation: skBubbleMe 10s ease-in-out 3.2s infinite; }
+.sketch .sk-typing { animation: skTyping 10s steps(1) 3.2s infinite; }
+.sketch .sk-typing circle { animation: skDot 0.9s ease-in-out infinite; }
+.sketch .sk-typing circle:nth-child(2) { animation-delay: 0.15s; }
+.sketch .sk-typing circle:nth-child(3) { animation-delay: 0.3s; }
+.sketch .sk-msg { font: 600 14px var(--font-body); opacity: 0; animation: skMsg 10s steps(1) 3.2s infinite; }
+.sketch .sk-heart { animation: skBeat 0.8s ease-in-out infinite; }
+.sketch .sk-sparkles { opacity: 0; animation: skSparkles 10s ease-in-out 3.2s infinite; }
+.sketch .sk-spark { animation: skTwinkle 1.2s ease-in-out infinite; }
+.sketch .sk-spark:nth-child(2) { animation-delay: 0.4s; }
+.sketch .sk-spark:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes skNod      { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-4deg); } 60% { transform: rotate(2deg); } }
+@keyframes skHover    { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes skShadow   { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.75); opacity: 0.6; } }
+@keyframes skBlink    { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes skPulse    { 0%, 100% { transform: scale(1); fill: #7dd3fc; } 50% { transform: scale(1.35); fill: #fde68a; } }
+@keyframes skTabletGlow { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.9)); } }
+@keyframes skLink     { to { stroke-dashoffset: -18; } }
+@keyframes skDot      { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } }
+@keyframes skBeat     { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.25); } 50% { transform: scale(0.95); } }
+@keyframes skTwinkle  { 0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.4; } 50% { transform: scale(1.2) rotate(45deg); opacity: 1; } }
+
+@keyframes skBubbleAi {
+  0%, 4%    { opacity: 0; transform: scale(0.4); }
+  9%        { opacity: 1; transform: scale(1.06); }
+  12%, 78%  { opacity: 1; transform: scale(1); }
+  86%, 100% { opacity: 0; transform: scale(0.85); }
+}
+@keyframes skTyping   { 0% { opacity: 1; } 28% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes skMsg      { 0% { opacity: 0; } 28% { opacity: 1; } 86% { opacity: 0; } }
+@keyframes skBubbleMe {
+  0%, 40%   { opacity: 0; transform: scale(0.4); }
+  45%       { opacity: 1; transform: scale(1.1); }
+  48%, 80%  { opacity: 1; transform: scale(1); }
+  88%, 100% { opacity: 0; transform: scale(0.85); }
+}
+@keyframes skSparkles { 0%, 44% { opacity: 0; } 50%, 78% { opacity: 1; } 86%, 100% { opacity: 0; } }
+
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: minmax(0, 1fr); }
+  .hero-illustration { justify-self: center; max-width: 400px; }
+}
+
+/* Show the finished drawing with no motion for people who prefer less */
+@media (prefers-reduced-motion: reduce) {
+  .sketch *, .hero-illustration { animation: none !important; }
+  .sketch .sk-draw { stroke-dashoffset: 0; }
+  .sketch .sk-link, .sketch .sk-bubble, .sketch .sk-msg, .sketch .sk-sparkles { opacity: 1; }
+  .sketch .sk-typing { opacity: 0; }
+}
+
 /* ---------- 5. Sections (shared) ---------- */
 .section {
   padding: clamp(3rem, 7vw, 5rem) 0;

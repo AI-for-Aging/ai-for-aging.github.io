@@ -53,11 +53,155 @@
       </div>
       
       <div class="container hero-content">
+       <div class="hero-text">
         <h1 class="hero-title">
-          <span class="hero-title-char" style="animation-delay: 0s;">A</span><span class="hero-title-char" style="animation-delay: 0.05s;">I</span><span class="hero-title-char" style="animation-delay: 0.1s;"> </span><span class="hero-title-char" style="animation-delay: 0.15s;">f</span><span class="hero-title-char" style="animation-delay: 0.2s;">o</span><span class="hero-title-char" style="animation-delay: 0.25s;">r</span><span class="hero-title-char" style="animation-delay: 0.3s;"> </span><span class="hero-title-char" style="animation-delay: 0.35s;">A</span><span class="hero-title-char" style="animation-delay: 0.4s;">g</span><span class="hero-title-char" style="animation-delay: 0.45s;">i</span><span class="hero-title-char" style="animation-delay: 0.5s;">n</span><span class="hero-title-char" style="animation-delay: 0.55s;">g</span>
+          <span class="hero-title-char" style="animation-delay: 0s;">A</span><span class="hero-title-char" style="animation-delay: 0.05s;">I</span><span class="hero-title-char" style="animation-delay: 0.1s;">&nbsp;</span><span class="hero-title-char" style="animation-delay: 0.15s;">f</span><span class="hero-title-char" style="animation-delay: 0.2s;">o</span><span class="hero-title-char" style="animation-delay: 0.25s;">r</span><span class="hero-title-char" style="animation-delay: 0.3s;">&nbsp;</span><span class="hero-title-char" style="animation-delay: 0.35s;">A</span><span class="hero-title-char" style="animation-delay: 0.4s;">g</span><span class="hero-title-char" style="animation-delay: 0.45s;">i</span><span class="hero-title-char" style="animation-delay: 0.5s;">n</span><span class="hero-title-char" style="animation-delay: 0.55s;">g</span>
         </h1>
         <div class="hero-accent-line"></div>
         <p class="hero-tagline">Human-Centered AI for Healthy Aging and Aging in Place.</p>
+       </div>
+
+        <!-- Hand-drawn sketch: an older adult chatting happily with an AI helper.
+             Lines "draw themselves" on load, then the chat loops. -->
+        <div class="hero-illustration">
+          <svg class="sketch" viewBox="0 0 440 330" role="img" aria-labelledby="sketch-title">
+            <title id="sketch-title">Sketch of a smiling older adult in an armchair chatting with a friendly AI assistant on a tablet</title>
+            <defs>
+              <!-- Slight wobble so lines look hand-drawn -->
+              <filter id="sketchy" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <radialGradient id="ai-glow">
+                <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <g filter="url(#sketchy)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+
+              <!-- Floor -->
+              <g style="--d:0s">
+                <path class="sk-draw" pathLength="1" d="M14 304 Q120 298 220 303 T426 301"/>
+                <path class="sk-draw thin" pathLength="1" d="M60 314 L110 313 M250 314 L330 312"/>
+              </g>
+
+              <!-- Potted plant -->
+              <g style="--d:.2s">
+                <path class="sk-draw" pathLength="1" d="M26 302 L31 272 L57 272 L62 302 Z" fill="#f59e7b" fill-opacity=".45"/>
+                <path class="sk-draw" pathLength="1" d="M44 272 Q40 246 28 232 M44 272 Q46 240 60 226 M44 272 Q44 252 44 238" />
+                <path class="sk-draw" pathLength="1" d="M28 232 Q20 240 30 248 Q36 240 28 232 Z M60 226 Q70 232 62 242 Q54 236 60 226 Z M44 238 Q38 228 44 220 Q50 228 44 238 Z" fill="#86efac" fill-opacity=".5"/>
+              </g>
+
+              <!-- Armchair -->
+              <g style="--d:.35s">
+                <path class="sk-draw" pathLength="1" d="M74 302 L82 152 Q86 124 110 126 Q132 129 128 158 L122 232" fill="#fff" fill-opacity=".1"/>
+                <path class="sk-draw" pathLength="1" d="M100 232 L222 232 Q236 234 234 250 L232 264 L98 264 Z" fill="#fff" fill-opacity=".12"/>
+                <path class="sk-draw" pathLength="1" d="M108 264 L104 302 M224 264 L230 302"/>
+              </g>
+
+              <!-- Cane leaning on the chair -->
+              <g style="--d:.55s">
+                <path class="sk-draw thin" pathLength="1" d="M96 300 L104 206 Q106 196 115 198 Q121 202 117 209"/>
+              </g>
+
+              <!-- Person: body, legs, arms -->
+              <g style="--d:.7s">
+                <!-- legs -->
+                <path class="sk-draw" pathLength="1" d="M136 228 L222 226 Q238 228 236 246 L240 292 L218 292 L214 252 L146 254" fill="#cbd5e1" fill-opacity=".35"/>
+                <path class="sk-draw" pathLength="1" d="M214 292 Q212 304 222 304 L258 304 Q264 296 252 293 L240 291" fill="#fff" fill-opacity=".3"/>
+                <!-- cardigan -->
+                <path class="sk-draw" pathLength="1" d="M130 234 Q124 192 138 168 Q150 154 170 157 Q186 161 188 182 L186 234 Z" fill="#f59e7b" fill-opacity=".85"/>
+                <path class="sk-draw thin" pathLength="1" d="M172 160 Q170 196 174 232"/>
+                <circle class="sk-fill" cx="179" cy="182" r="1.8" fill="#fff" stroke="none"/>
+                <circle class="sk-fill" cx="180" cy="198" r="1.8" fill="#fff" stroke="none"/>
+                <circle class="sk-fill" cx="180" cy="214" r="1.8" fill="#fff" stroke="none"/>
+              </g>
+
+              <!-- Tablet + arms holding it -->
+              <g style="--d:1s">
+                <g class="sk-tablet">
+                  <rect class="sk-draw" pathLength="1" x="210" y="150" width="38" height="52" rx="6" transform="rotate(-12 229 176)" fill="#0b5566" fill-opacity=".9"/>
+                  <rect class="sk-draw thin" pathLength="1" x="215" y="156" width="28" height="40" rx="3" transform="rotate(-12 229 176)" fill="#7dd3fc" fill-opacity=".35"/>
+                  <g class="sk-screen-face" transform="rotate(-12 229 176)">
+                    <circle cx="224" cy="172" r="2" fill="#fff" stroke="none"/>
+                    <circle cx="234" cy="172" r="2" fill="#fff" stroke="none"/>
+                    <path d="M223 180 Q229 185 235 180" stroke-width="1.8"/>
+                  </g>
+                </g>
+                <path class="sk-draw" pathLength="1" d="M156 166 Q166 194 174 210 Q196 208 216 192" fill="none"/>
+                <circle class="sk-draw" pathLength="1" cx="218" cy="190" r="5.5" fill="#fde2cf" fill-opacity=".9"/>
+              </g>
+
+              <!-- Head (gently nods) -->
+              <g class="sk-head" style="--d:1.2s">
+                <path class="sk-draw thin" pathLength="1" d="M158 150 L160 158 M170 150 L170 157"/>
+                <circle class="sk-draw" pathLength="1" cx="164" cy="128" r="23" fill="#fde2cf" fill-opacity=".9"/>
+                <!-- curly gray hair + bun -->
+                <path class="sk-draw" pathLength="1" d="M141 128 Q134 116 142 108 Q144 98 156 100 Q164 92 174 99 Q186 98 187 112 Q180 108 172 110 Q162 104 154 112 Q146 114 146 126" fill="#e5e7eb" fill-opacity=".95"/>
+                <circle class="sk-draw" pathLength="1" cx="137" cy="106" r="9" fill="#e5e7eb" fill-opacity=".95"/>
+                <!-- ear -->
+                <path class="sk-draw thin" pathLength="1" d="M146 126 Q140 130 146 137"/>
+                <!-- glasses + happy closed eyes -->
+                <g stroke="#083f4c" stroke-width="1.8">
+                  <circle class="sk-draw" pathLength="1" cx="161" cy="127" r="5.8"/>
+                  <circle class="sk-draw" pathLength="1" cx="177" cy="127" r="5.8"/>
+                  <path class="sk-draw" pathLength="1" d="M166.8 127 L171.2 127"/>
+                  <path class="sk-draw" pathLength="1" d="M158 128.5 Q161 125 164 128.5 M174 128.5 Q177 125 180 128.5"/>
+                  <path class="sk-draw" pathLength="1" d="M170 131 Q173 135 169.5 136"/>
+                  <path class="sk-smile" d="M162 140 Q170 148 179 139"/>
+                </g>
+                <circle class="sk-fill" cx="156" cy="137" r="3.6" fill="#fb7185" fill-opacity=".55" stroke="none"/>
+                <circle class="sk-fill" cx="183" cy="136" r="3.6" fill="#fb7185" fill-opacity=".55" stroke="none"/>
+              </g>
+
+              <!-- Data link from AI to tablet -->
+              <path class="sk-link" d="M300 152 Q272 154 252 172"/>
+
+              <!-- Floating AI helper -->
+              <g class="sk-ai-wrap" style="--d:1.5s">
+                <ellipse class="sk-ai-shadow" cx="342" cy="300" rx="30" ry="4" fill="#fff" fill-opacity=".18" stroke="none"/>
+                <g class="sk-ai">
+                  <circle cx="342" cy="140" r="58" fill="url(#ai-glow)" stroke="none" class="sk-fill"/>
+                  <path class="sk-draw" pathLength="1" d="M342 112 L342 96"/>
+                  <circle class="sk-antenna" cx="342" cy="91" r="5" fill="#7dd3fc" stroke="#fff"/>
+                  <rect class="sk-draw" pathLength="1" x="306" y="112" width="72" height="58" rx="24" fill="#fff" fill-opacity=".95"/>
+                  <rect class="sk-draw thin" pathLength="1" x="316" y="123" width="52" height="34" rx="15" fill="#083f4c" fill-opacity=".95"/>
+                  <ellipse class="sk-eye" cx="331" cy="138" rx="3.6" ry="4.6" fill="#7dd3fc" stroke="none"/>
+                  <ellipse class="sk-eye" cx="353" cy="138" rx="3.6" ry="4.6" fill="#7dd3fc" stroke="none"/>
+                  <path d="M334 147 Q342 153 350 147" stroke="#7dd3fc" stroke-width="2"/>
+                  <path class="sk-draw" pathLength="1" d="M306 140 Q296 142 296 152 M378 140 Q390 138 392 126"/>
+                  <path class="sk-draw thin" pathLength="1" d="M326 176 Q342 184 358 176"/>
+                  <path class="sk-draw thin" pathLength="1" d="M332 186 Q342 191 352 186"/>
+                </g>
+              </g>
+
+              <!-- Chat bubble from AI -->
+              <g class="sk-bubble sk-bubble-ai">
+                <path d="M256 30 H372 Q384 30 384 42 V60 Q384 72 372 72 H350 L342 86 L334 72 H256 Q244 72 244 60 V42 Q244 30 256 30 Z" fill="#fff" fill-opacity=".14"/>
+                <g class="sk-typing">
+                  <circle cx="300" cy="51" r="3.2" fill="#fff" stroke="none"/>
+                  <circle cx="314" cy="51" r="3.2" fill="#fff" stroke="none"/>
+                  <circle cx="328" cy="51" r="3.2" fill="#fff" stroke="none"/>
+                </g>
+                <text class="sk-msg" x="314" y="56" text-anchor="middle" stroke="none" fill="#fff">Good morning! ☀</text>
+              </g>
+
+              <!-- Reply bubble from person: a heart -->
+              <g class="sk-bubble sk-bubble-me">
+                <path d="M120 44 H176 Q188 44 188 56 V68 Q188 80 176 80 H160 L150 92 L150 80 H120 Q108 80 108 68 V56 Q108 44 120 44 Z" fill="#fff" fill-opacity=".14"/>
+                <path class="sk-heart" d="M148 70 Q134 60 140 53 Q145 49 148 55 Q151 49 156 53 Q162 60 148 70 Z" fill="#fb7185" stroke="#fff" stroke-width="1.6"/>
+              </g>
+
+              <!-- Sparkles of joy -->
+              <g class="sk-sparkles" stroke="#fde68a" stroke-width="2">
+                <path class="sk-spark" d="M198 100 V112 M192 106 H204"/>
+                <path class="sk-spark" d="M126 84 V92 M122 88 H130"/>
+                <path class="sk-spark" d="M204 136 V142 M201 139 H207"/>
+              </g>
+            </g>
+          </svg>
+        </div>
       </div>
     </div>
 
