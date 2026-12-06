@@ -401,6 +401,8 @@
     var pdf = safeUrl(f.pdf);
     var url = safeUrl(f.url);
     if (!pdf && /\.pdf($|[?#])/i.test(url)) { pdf = url; url = ""; }
+    var teaser = safeUrl(f.teaser);   // short teaser / preview video
+    var talk = safeUrl(f.talk);       // full conference talk video
 
     return {
       key: entry.key,
@@ -413,6 +415,8 @@
       doi: doi,
       pdf: pdf,
       url: url,
+      teaser: teaser,
+      talk: talk,
       themes: getThemes(f)
     };
   }
@@ -477,6 +481,8 @@
     if (pub.pdf) addLink("PDF", pub.pdf, "PDF");
     if (pub.doi) addLink("DOI", "https://doi.org/" + pub.doi, "DOI");
     if (pub.url) addLink("Link", pub.url, "Web page");
+    if (pub.teaser) addLink("Teaser Video", pub.teaser, "Teaser video");
+    if (pub.talk) addLink("Conference Talk", pub.talk, "Conference talk video");
 
     if (meta.childNodes.length) item.appendChild(meta);
     return item;
