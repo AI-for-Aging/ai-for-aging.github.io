@@ -319,6 +319,65 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--color-brand);
   letter-spacing: -0.01em;
 }
+/* Animated palm tree next to "@FIU" in the header */
+.palm {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.12em;
+  overflow: visible;
+}
+.palm-trunk {
+  fill: none;
+  stroke: #8b5a2b;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 2.2 0.6;          /* ringed-bark look */
+}
+.palm-frond { fill: #2e9e5b; }
+.palm-frond-2, .palm-frond-5 { fill: #23804a; }
+.palm-frond-3 { fill: #3cb86c; }
+.palm-coconut { fill: #6b4423; }
+
+/* Whole tree leans gently from its base; the crown sways a bit more */
+.palm-tree {
+  transform-box: view-box;
+  transform-origin: 13.5px 31px;
+  animation: palmLean 4s ease-in-out infinite;
+}
+.palm-crown {
+  transform-box: view-box;
+  transform-origin: 17px 9px;
+  animation: palmSway 2.6s ease-in-out infinite;
+}
+.palm-frond {
+  transform-box: view-box;
+  transform-origin: 17px 9px;
+  animation: palmFlutter 1.8s ease-in-out infinite;
+}
+.palm-frond-2 { animation-delay: -0.4s; }
+.palm-frond-3 { animation-delay: -0.8s; }
+.palm-frond-4 { animation-delay: -1.2s; }
+.palm-frond-5 { animation-delay: -1.6s; }
+
+.brand:hover .palm-crown { animation-duration: 1.2s; }   /* a gust on hover */
+
+@keyframes palmLean {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(3deg); }
+}
+@keyframes palmSway {
+  0%, 100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(6deg); }
+}
+@keyframes palmFlutter {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50%      { transform: rotate(3deg) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .palm-tree, .palm-crown, .palm-frond { animation: none; }
+}
+
 .brand-tagline {
   font-size: 0.95rem;
   color: var(--color-text-muted);
@@ -1169,7 +1228,7 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 0;
   margin: 1.5rem 0 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2.5rem;
   align-items: center;
   justify-items: center;
@@ -1242,6 +1301,9 @@ img { max-width: 100%; height: auto; display: block; }
 
   /* Team: two people per row on tablets */
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Logos: two per row on tablets */
+  .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 }
 
 @media (max-width: 520px) {
@@ -1251,4 +1313,8 @@ img { max-width: 100%; height: auto; display: block; }
 
   /* Team: one person per row on phones */
   .team-grid { grid-template-columns: 1fr; }
+
+  /* Logos: stacked vertically on phones */
+  .logo-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .logo-grid img { max-width: 260px; height: 90px; }
 }
