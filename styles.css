@@ -583,7 +583,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));   /* four people per row */
   gap: 1.5rem;
 }
 .team-card {
@@ -1017,10 +1017,16 @@ img { max-width: 100%; height: auto; display: block; }
     padding: 0.5rem 1.25rem 1rem;
   }
   .site-nav a { padding: 0.85rem 1rem; }
+
+  /* Team: two people per row on tablets */
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 520px) {
   .brand-name { font-size: 1.35rem; }
   .brand-tagline { font-size: 0.85rem; }
   .pub-item { padding: 1rem 1.1rem; }
+
+  /* Team: one person per row on phones */
+  .team-grid { grid-template-columns: 1fr; }
 }
