@@ -622,6 +622,72 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--color-text);
 }
 
+/* Animated icons in front of section titles */
+.h-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: var(--color-brand-tint);
+  color: var(--color-brand);
+  vertical-align: -0.25em;
+}
+.h-icon svg { width: 62%; height: 62%; overflow: visible; }
+.h-icon svg * { transform-box: fill-box; transform-origin: center; }
+
+/* Lightbulb: glows, rays flash */
+.hi-bulb  { animation: hiGlow 2.4s ease-in-out infinite; }
+.hi-rays  { animation: hiRays 2.4s ease-in-out infinite; }
+@keyframes hiGlow { 0%, 100% { fill: transparent; } 50% { fill: #fde68a; } }
+@keyframes hiRays { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+
+/* Magnifier: drifts around searching */
+.hi-lens { animation: hiSearch 3.2s ease-in-out infinite; }
+@keyframes hiSearch {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(2px, -1.5px) rotate(8deg); }
+  50% { transform: translate(0, -2.5px) rotate(0deg); }
+  75% { transform: translate(-2px, -1px) rotate(-8deg); }
+}
+
+/* Team: heads take turns bobbing */
+.hi-head   { animation: hiNod 2s ease-in-out infinite; }
+.hi-head-2 { animation-delay: 1s; }
+@keyframes hiNod { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-2px); } }
+
+/* Graduation cap: tilts, tassel swings */
+.hi-cap    { animation: hiCap 3s ease-in-out infinite; }
+.hi-tassel { transform-origin: 50% 0%; animation: hiSwing 1.5s ease-in-out infinite; }
+@keyframes hiCap   { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg) translateY(-1px); } }
+@keyframes hiSwing { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+
+/* Book: a page flips over */
+.hi-page { transform-origin: 0% 50%; fill: var(--color-brand-tint); animation: hiFlip 3s ease-in-out infinite; }
+@keyframes hiFlip {
+  0%, 25%   { transform: scaleX(1); }
+  55%, 80%  { transform: scaleX(-1); }
+  100%      { transform: scaleX(1); }
+}
+
+/* Envelope: gentle hop with a pulsing notification dot */
+.hi-env { animation: hiHop 2.4s ease-in-out infinite; }
+.hi-dot { fill: #f97316; animation: hiPing 1.2s ease-in-out infinite; }
+@keyframes hiHop  { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-2px) rotate(-4deg); } 90% { transform: translateY(0) rotate(3deg); } }
+@keyframes hiPing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+/* Rings: slide together and link */
+.hi-ring-1 { animation: hiJoinL 2.8s ease-in-out infinite; }
+.hi-ring-2 { animation: hiJoinR 2.8s ease-in-out infinite; }
+@keyframes hiJoinL { 0%, 100% { transform: translateX(-2.5px); } 45%, 60% { transform: translateX(0.5px); } }
+@keyframes hiJoinR { 0%, 100% { transform: translateX(2.5px); }  45%, 60% { transform: translateX(-0.5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .h-icon svg * { animation: none !important; }
+}
+
 /* ---------- 6. Introduction: theme cards ---------- */
 .theme-grid {
   display: grid;
