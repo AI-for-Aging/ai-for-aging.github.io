@@ -662,9 +662,54 @@ img { max-width: 100%; height: auto; display: block; }
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
 }
 .theme-card:hover .theme-icon {
-  transform: scale(1.1) rotate(5deg) bounce;
+  transform: scale(1.1) rotate(5deg);
   background: var(--color-brand);
   color: #fff;
+}
+
+/* Theme icon animations (gentle, looping) */
+.ti { overflow: visible; }
+.ti * { transform-box: fill-box; transform-origin: center; }
+
+/* 1. Microphone: bobs while sound waves pulse outward */
+.ti-mic-body { animation: tiBob 2.4s ease-in-out infinite; }
+.ti-wave { opacity: 0; animation: tiWave 2.4s ease-out infinite; }
+.ti-wave-2 { animation-delay: 0.3s; }
+@keyframes tiBob  { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes tiWave {
+  0%   { opacity: 0; transform: scale(0.6); }
+  25%  { opacity: 1; }
+  70%, 100% { opacity: 0; transform: scale(1.15); }
+}
+
+/* 2. Photo: sun rises and glows, mountain redraws */
+.ti-sun { animation: tiSun 4s ease-in-out infinite; }
+.ti-mountain { stroke-dasharray: 1; animation: tiDraw 4s ease-in-out infinite; }
+@keyframes tiSun {
+  0%, 100% { transform: translateY(2px) scale(0.8); fill: transparent; }
+  50%      { transform: translateY(-1px) scale(1.15); fill: currentColor; }
+}
+@keyframes tiDraw {
+  0%       { stroke-dashoffset: 1; }
+  40%, 85% { stroke-dashoffset: 0; }
+  100%     { stroke-dashoffset: -1; }
+}
+
+/* 3. Speech bubble: text lines type in, bubble pops softly */
+.ti-bubble { transform-origin: 20% 90%; animation: tiPop 3.6s ease-in-out infinite; }
+.ti-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tiType 3.6s ease-in-out infinite; }
+.ti-line-2 { animation-name: tiType2; }
+@keyframes tiPop   { 0%, 100% { transform: scale(1); } 8% { transform: scale(1.08); } 16% { transform: scale(1); } }
+@keyframes tiType  { 0%, 10% { stroke-dashoffset: 1; } 30%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+@keyframes tiType2 { 0%, 30% { stroke-dashoffset: 1; } 48%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+
+/* Speed up a little when the card is hovered */
+.theme-card:hover .ti * { animation-duration: 1.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ti * { animation: none !important; }
+  .ti-wave { opacity: 1; }
+  .ti-line, .ti-mountain { stroke-dashoffset: 0; }
 }
 
 /* ---------- 7. Team ---------- */
